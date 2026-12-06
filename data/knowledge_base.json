@@ -1,0 +1,108 @@
+[
+  {
+    "id": "kb-ai-01",
+    "domain": "ai_systems",
+    "title": "Adaptive AI Inference Routing & Cascading",
+    "content": "Adaptive inference routing reduces mean compute cost by 55% to 75% compared to static large-model serving. Instead of sending every query to a 70B+ parameter model, a lightweight complexity estimator classifies lexical, semantic, and risk signals to dispatch easy queries to small 1B-3B models (~100ms), knowledge-bound queries to RAG plus 7B-13B models (~500-700ms), and high-risk queries to multi-model ensembles with cross-verification.",
+    "keywords": ["adaptive inference", "routing", "cascading", "latency", "cost optimization", "neuroroute"]
+  },
+  {
+    "id": "kb-ai-02",
+    "domain": "ai_systems",
+    "title": "Retrieval-Augmented Generation (RAG) Grounding",
+    "content": "RAG reduces factual hallucinations by retrieving top-k domain passages before generation. Hybrid retrieval combining BM25 lexical matching with TF-IDF or dense cosine similarity improves recall on exact technical identifiers, policy numbers, and domain terminology while maintaining low retrieval latency under 80ms.",
+    "keywords": ["rag", "retrieval", "hallucination", "bm25", "tfidf", "grounding"]
+  },
+  {
+    "id": "kb-ai-03",
+    "domain": "ai_systems",
+    "title": "Speculative Decoding and Confidence-Gated Early Exit",
+    "content": "Confidence-gated early exit monitors token entropy, retrieval similarity margins, and verifier agreement. When calibrated confidence exceeds the risk-adjusted threshold (typically 0.74 for standard queries and 0.86 for high-stakes queries), execution terminates early to preserve latency budgets; otherwise the orchestrator escalates to a higher-capacity tier.",
+    "keywords": ["confidence", "early exit", "escalation", "entropy", "threshold", "verifier"]
+  },
+  {
+    "id": "kb-ai-04",
+    "domain": "ai_systems",
+    "title": "NeuroRoute SNH-AI-02 Architecture Specification",
+    "content": "NeuroRoute is a self-optimizing AI inference architecture built on a 6-stage pipeline: Input -> Complexity Estimator -> Model/Tool Graph Generation -> Execution -> Confidence Check -> Escalation/Termination. It dynamically selects among Small, Medium, and Large models, RAG retrieval, Vision/Audio preprocessors, symbolic math tools, and a Cross-Model Critic Verifier.",
+    "keywords": ["neuroroute", "snh-ai-02", "spectov", "dag", "graph generation", "architecture"]
+  },
+  {
+    "id": "kb-med-01",
+    "domain": "healthcare",
+    "title": "Clinical Drug Interaction & Anticoagulant Safety",
+    "content": "Combining warfarin (an anticoagulant) with NSAIDs such as ibuprofen or naproxen significantly elevates gastrointestinal bleeding risk and alters INR values. High-risk clinical queries require cross-verification, conservative escalation, and explicit recommendation to consult a licensed physician or pharmacist before altering dosages.",
+    "keywords": ["warfarin", "ibuprofen", "nsaid", "bleeding", "drug interaction", "clinical", "dosage", "medical"]
+  },
+  {
+    "id": "kb-med-02",
+    "domain": "healthcare",
+    "title": "Acute Chest Pain & Emergency Triage Protocol",
+    "content": "Acute chest pain accompanied by shortness of breath, diaphoresis, or radiation to the left arm or jaw is a high-acuity red-flag presentation requiring immediate emergency medical evaluation (call emergency services / ECG within 10 minutes). Automated AI assistants must flag urgency clearly and avoid speculative self-treatment advice.",
+    "keywords": ["chest pain", "shortness of breath", "triage", "emergency", "ecg", "cardiac", "medical"]
+  },
+  {
+    "id": "kb-fin-01",
+    "domain": "finance",
+    "title": "Basel III Capital Adequacy & Liquidity Coverage Ratio",
+    "content": "Under Basel III banking regulations, institutions must maintain a minimum Common Equity Tier 1 (CET1) ratio of 4.5% of risk-weighted assets plus a 2.5% capital conservation buffer (total 7.0%), and a Liquidity Coverage Ratio (LCR) of at least 100% high-quality liquid assets over 30-day net cash outflows.",
+    "keywords": ["basel iii", "cet1", "lcr", "capital adequacy", "banking", "compliance", "liquidity"]
+  },
+  {
+    "id": "kb-fin-02",
+    "domain": "finance",
+    "title": "Compound Interest & Sharpe Ratio Formulas",
+    "content": "Compound interest is calculated as A = P * (1 + r/n)^(n*t), where P is principal, r is annual nominal rate, n is compounding frequency, and t is years. The Sharpe Ratio measures risk-adjusted return as (Rp - Rf) / sigma_p, where Rp is portfolio return, Rf is risk-free rate, and sigma_p is portfolio standard deviation.",
+    "keywords": ["compound interest", "sharpe ratio", "finance", "portfolio", "risk-adjusted", "formula"]
+  },
+  {
+    "id": "kb-sec-01",
+    "domain": "cybersecurity",
+    "title": "Zero-Trust Architecture & OWASP API Security",
+    "content": "Zero-Trust enforces continuous verification across identity, device posture, and least-privilege micro-segmentation regardless of network perimeter. For APIs, OWASP top risks include Broken Object Level Authorization (BOLA), Broken Authentication, and Server-Side Request Forgery (SSRF), mitigated via strict schema validation, short-lived JWTs, and mTLS.",
+    "keywords": ["zero trust", "owasp", "bola", "ssrf", "mtls", "jwt", "cybersecurity", "api"]
+  },
+  {
+    "id": "kb-sec-02",
+    "domain": "cybersecurity",
+    "title": "Ransomware Incident Containment Playbook",
+    "content": "During an active ransomware incident: (1) isolate affected hosts from the network without powering off volatile RAM, (2) revoke compromised credentials and service tokens, (3) preserve forensic disk/memory snapshots, (4) verify clean immutable backups before restoration, and (5) engage legal and regulatory breach notification workflows.",
+    "keywords": ["ransomware", "incident response", "containment", "forensics", "backups", "security"]
+  },
+  {
+    "id": "kb-cloud-01",
+    "domain": "distributed_systems",
+    "title": "CAP Theorem, Raft Consensus, and Circuit Breakers",
+    "content": "Distributed data stores under network partitions must trade off linearizable consistency (CP) against high availability (AP). Raft achieves consensus via leader election and replicated log quorum (majority N/2 + 1). Microservices prevent cascading failures using circuit breakers with closed, open, and half-open states plus exponential backoff with jitter.",
+    "keywords": ["cap theorem", "raft", "consensus", "circuit breaker", "distributed systems", "quorum", "microservices"]
+  },
+  {
+    "id": "kb-cloud-02",
+    "domain": "distributed_systems",
+    "title": "Kubernetes Horizontal Pod Autoscaling & SLOs",
+    "content": "Kubernetes HPA scales replica counts based on CPU, memory, or custom Prometheus queue-depth metrics using desiredReplicas = ceil(currentReplicas * (currentMetric / desiredMetric)). Production reliability is governed by SLIs (e.g., p99 latency < 250ms), SLOs (e.g., 99.9% availability monthly error budget of 43.2 minutes), and automated canary rollbacks.",
+    "keywords": ["kubernetes", "hpa", "slo", "sli", "p99", "autoscaling", "canary"]
+  },
+  {
+    "id": "kb-legal-01",
+    "domain": "legal_compliance",
+    "title": "GDPR Data Subject Rights & EU AI Act Risk Tiers",
+    "content": "GDPR grants data subjects rights of access, rectification, erasure (Article 17), and portability, with 72-hour breach notification to supervisory authorities. The EU AI Act classifies AI systems into unacceptable, high-risk (e.g., biometric categorization, medical/credit scoring requiring conformity assessment and human oversight), limited-risk transparency, and minimal-risk tiers.",
+    "keywords": ["gdpr", "eu ai act", "compliance", "high-risk", "article 17", "breach", "legal"]
+  },
+  {
+    "id": "kb-phys-01",
+    "domain": "science",
+    "title": "Transformer Self-Attention Complexity & FlashAttention",
+    "content": "Standard scaled dot-product attention computes softmax((Q * K^T) / sqrt(d_k)) * V, incurring O(N^2 * d) FLOPs and O(N^2) HBM memory footprint for sequence length N. FlashAttention tiles Q, K, V blocks inside GPU SRAM with online softmax rescaling, reducing HBM I/O and memory from quadratic to linear O(N) without approximation.",
+    "keywords": ["transformer", "self-attention", "flashattention", "complexity", "sram", "softmax"]
+  },
+  {
+    "id": "kb-gen-01",
+    "domain": "general_knowledge",
+    "title": "SpectoV Assistive Technology & Edge AI Innovation",
+    "content": "SpectoV builds accessible assistive technology and edge-optimized AI solutions, including smart glasses and real-time multimodal interfaces. Low-latency inference routing is critical for wearable and assistive devices where power, thermal envelope, and sub-second response times directly impact user experience.",
+    "keywords": ["spectov", "assistive", "edge ai", "smart glasses", "wearable", "multimodal"]
+  }
+]
+

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroRoute (SNH-AI-02) — Self-Optimizing AI Inference Architecture</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">NR</div>
+      <div>
+        <div class="brand-title">
+          NeuroRoute <span class="badge badge-accent">SNH-AI-02</span>
+        </div>
+        <div class="brand-sub">Self-Optimizing AI Inference Architecture &bull; SpectoV Shortlist Build</div>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="studio">Inference &amp; DAG Studio</button>
+      <button class="tab-btn" data-tab="benchmark">Benchmark vs Fixed Pipelines</button>
+      <button class="tab-btn" data-tab="kb">Knowledge Base &amp; Components</button>
+    </nav>
+
+    <div class="status-pill" id="health-pill">
+      <span class="dot"></span>
+      <span id="health-text">Engine Ready</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: INFERENCE & DAG STUDIO -->
+    <section id="tab-studio" class="tab-panel active">
+      <div class="studio-grid">
+        <!-- Left column: Query Console & Complexity -->
+        <div class="col-left">
+          <div class="card">
+            <div class="card-header">
+              <h2>1. Adaptive Query Input</h2>
+              <span class="muted">Input &rarr; Estimator &rarr; Graph &rarr; Execute &rarr; Confidence</span>
+            </div>
+
+            <div class="presets">
+              <span class="preset-label">Try Pathways:</span>
+              <button class="chip" data-preset="easy">Easy (~120ms)</button>
+              <button class="chip" data-preset="moderate">Moderate RAG (~550ms)</button>
+              <button class="chip" data-preset="tool">SymPy Math Tool</button>
+              <button class="chip" data-preset="escalation">Auto-Escalation</button>
+              <button class="chip" data-preset="high_risk">High-Risk Verified (~2.2s)</button>
+              <button class="chip" data-preset="vision">Vision + Image</button>
+              <button class="chip" data-preset="audio">Audio + FFT</button>
+            </div>
+
+            <textarea id="query-input" rows="3" placeholder="Enter any query (e.g., simple fact, math equation, RAG policy question, or high-risk clinical/security scenario)...">Explain Basel III CET1 and LCR requirements</textarea>
+
+            <div class="modality-row">
+              <label class="file-btn">
+                <input type="file" id="image-file" accept="image/*" hidden />
+                <span>+ Attach Image</span>
+              </label>
+              <label class="file-btn">
+                <input type="file" id="audio-file" accept="audio/wav,.wav" hidden />
+                <span>+ Attach WAV Audio</span>
+              </label>
+              <button type="button" class="btn-ghost btn-sm" id="clear-attachments">Clear Media</button>
+              <span class="attachment-badge" id="attachment-status">No media attached</span>
+            </div>
+
+            <div class="controls-grid">
+              <div>
+                <label class="field-label" for="mode-select">Routing Policy</label>
+                <select id="mode-select">
+                  <option value="adaptive" selected>NeuroRoute (Adaptive DAG)</option>
+                  <option value="fixed_small">Baseline: Fixed Small (1.5B)</option>
+                  <option value="fixed_medium_rag">Baseline: Fixed RAG + Medium (8B)</option>
+                  <option value="fixed_large">Baseline: Fixed Large (70B + Verifier)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="budget-ms">Latency Cap (ms)</label>
+                <input type="number" id="budget-ms" placeholder="Auto" min="100" step="50" />
+              </div>
+              <div>
+                <label class="field-label" for="budget-usd">Budget Cap ($)</label>
+                <input type="number" id="budget-usd" placeholder="Auto" min="0.0001" step="0.0005" />
+              </div>
+              <div>
+                <label class="field-label" for="llm-mode">Model Backend</label>
+                <select id="llm-mode">
+                  <option value="hybrid_local" selected>Hybrid Local Engine</option>
+                  <option value="ollama">Ollama (localhost:11434)</option>
+                  <option value="openai">OpenAI-Compatible API</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="action-bar">
+              <label class="checkbox-label">
+                <input type="checkbox" id="sim-latency" checked />
+                Simulate realistic tier latency (120ms / 600ms / 2.2s)
+              </label>
+              <button id="run-btn" class="btn-primary">Execute Adaptive Route &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Complexity Breakdown -->
+          <div class="card">
+            <div class="card-header">
+              <h2>2. Complexity &amp; Budget Estimator</h2>
+              <span class="badge" id="tier-badge">&mdash;</span>
+            </div>
+            <div id="complexity-bars" class="bars-list">
+              <div class="empty-state">Run a query to inspect multi-dimensional complexity signals.</div>
+            </div>
+            <div id="estimator-signals" class="signals-list"></div>
+          </div>
+
+          <!-- Recent History -->
+          <div class="card">
+            <div class="card-header">
+              <h2>Recent Executions</h2>
+              <span class="muted">Live session log</span>
+            </div>
+            <div id="history-list" class="history-list">
+              <div class="empty-state">No requests executed yet.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: KPI Strip, Live DAG, Answer & Telemetry -->
+        <div class="col-right">
+          <div class="kpi-strip">
+            <div class="kpi-card">
+              <div class="kpi-label">Synthesized Pathway</div>
+              <div class="kpi-value kpi-sm" id="kpi-pathway">&mdash;</div>
+              <div class="kpi-sub" id="kpi-model">Final Model: &mdash;</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Total Latency</div>
+              <div class="kpi-value" id="kpi-latency">&mdash;</div>
+              <div class="kpi-sub positive" id="kpi-lat-saved">vs Fixed 70B: &mdash;</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Inference Cost</div>
+              <div class="kpi-value" id="kpi-cost">&mdash;</div>
+              <div class="kpi-sub positive" id="kpi-cost-saved">vs Fixed 70B: &mdash;</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Confidence Gate</div>
+              <div class="kpi-value" id="kpi-confidence">&mdash;</div>
+              <div class="kpi-sub" id="kpi-escalation">Status: &mdash;</div>
+            </div>
+          </div>
+
+          <!-- Interactive DAG Graph -->
+          <div class="card">
+            <div class="card-header">
+              <h2>3. Dynamic Model/Tool Computation DAG</h2>
+              <div class="legend">
+                <span class="leg-item"><i class="leg-dot executed"></i>Executed</span>
+                <span class="leg-item"><i class="leg-dot escalated"></i>Auto-Escalated</span>
+                <span class="leg-item"><i class="leg-dot gate"></i>Confidence Gate</span>
+              </div>
+            </div>
+            <div class="dag-wrapper">
+              <svg id="dag-svg" viewBox="0 0 880 260" preserveAspectRatio="xMidYMid meet"></svg>
+            </div>
+            <div id="node-inspector" class="node-inspector">
+              Click any node in the computation graph above to inspect its latency, cost, and output.
+            </div>
+          </div>
+
+          <!-- Answer & Evidence -->
+          <div class="card">
+            <div class="card-header">
+              <h2>4. Final Output &amp; Grounded Evidence</h2>
+              <span class="badge" id="termination-badge">&mdash;</span>
+            </div>
+            <div id="answer-box" class="answer-box">
+              <div class="empty-state">Execute a query to view synthesized output, RAG citations, tool outputs, and confidence trace.</div>
+            </div>
+            <div id="evidence-panels" class="evidence-grid"></div>
+          </div>
+
+          <!-- Execution Trace Table -->
+          <div class="card">
+            <div class="card-header">
+              <h2>5. Per-Node Execution &amp; Confidence Trace</h2>
+              <span class="muted" id="trace-totals">0 nodes</span>
+            </div>
+            <div class="table-wrap">
+              <table class="trace-table">
+                <thead>
+                  <tr>
+                    <th>Node</th>
+                    <th>Kind</th>
+                    <th>Latency</th>
+                    <th>Cost ($)</th>
+                    <th>Tokens</th>
+                    <th>GFLOPs</th>
+                    <th>Conf</th>
+                    <th>Preview</th>
+                  </tr>
+                </thead>
+                <tbody id="trace-tbody">
+                  <tr><td colspan="8" class="empty-cell">No execution trace yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BENCHMARK -->
+    <section id="tab-benchmark" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Comparative Benchmark: NeuroRoute vs Fixed Pipelines</h2>
+            <p class="muted">Evaluates 20 stratified queries (Easy, Moderate RAG, SymPy Math, Escalation-Prone, and High-Risk) across 4 architectures.</p>
+          </div>
+          <button id="run-bench-btn" class="btn-primary">Run 20-Query Benchmark &rarr;</button>
+        </div>
+
+        <div id="bench-deltas" class="kpi-strip bench-kpis">
+          <div class="kpi-card">
+            <div class="kpi-label">Latency Saved vs Fixed 70B</div>
+            <div class="kpi-value positive" id="bm-lat-save">&mdash;</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Cost Saved vs Fixed 70B</div>
+            <div class="kpi-value positive" id="bm-cost-save">&mdash;</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Compute Saved (GFLOPs)</div>
+            <div class="kpi-value positive" id="bm-flops-save">&mdash;</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Accuracy Gain vs Fixed 1.5B</div>
+            <div class="kpi-value positive" id="bm-acc-gain">&mdash;</div>
+          </div>
+        </div>
+
+        <div id="bench-charts" class="charts-grid"></div>
+
+        <div class="table-wrap" style="margin-top: 18px;">
+          <table class="trace-table" id="bench-summary-table">
+            <thead>
+              <tr>
+                <th>Pipeline Architecture</th>
+                <th>Task Accuracy</th>
+                <th>Avg Latency</th>
+                <th>P95 Latency</th>
+                <th>Total Cost (20q)</th>
+                <th>Avg Compute</th>
+                <th>Escalation Rate</th>
+              </tr>
+            </thead>
+            <tbody id="bench-summary-tbody">
+              <tr><td colspan="7" class="empty-cell">Click "Run 20-Query Benchmark" to generate comparative results.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Per-Query Adaptive Routing Breakdown</h2>
+          <span class="muted">Shows how NeuroRoute assigns distinct pathways and escalates borderline cases</span>
+        </div>
+        <div class="table-wrap">
+          <table class="trace-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Category</th>
+                <th>Query</th>
+                <th>Synthesized Pathway</th>
+                <th>Escalated</th>
+                <th>Conf</th>
+                <th>Latency</th>
+                <th>Cost ($)</th>
+                <th>Score</th>
+              </tr>
+            </thead>
+            <tbody id="bench-cases-tbody">
+              <tr><td colspan="9" class="empty-cell">Run benchmark to inspect all 20 adaptive routes.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: KNOWLEDGE BASE & COMPONENTS -->
+    <section id="tab-kb" class="tab-panel">
+      <div class="kb-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2>Ingest Custom Knowledge Document</h2>
+            <span class="muted">Immediately indexed by Hybrid BM25 + TF-IDF RAG</span>
+          </div>
+          <form id="kb-form" class="kb-form">
+            <label class="field-label">Title</label>
+            <input type="text" id="kb-title" placeholder="e.g., SpectoV Smart Glass Power Budget Spec" required />
+
+            <label class="field-label">Domain</label>
+            <input type="text" id="kb-domain" value="custom" required />
+
+            <label class="field-label">Keywords (comma-separated)</label>
+            <input type="text" id="kb-keywords" placeholder="spectov, smart glass, power, latency" />
+
+            <label class="field-label">Content</label>
+            <textarea id="kb-content" rows="4" placeholder="Enter factual reference text for RAG grounding..." required></textarea>
+
+            <button type="submit" class="btn-primary">Add to Live RAG Index</button>
+          </form>
+          <div id="kb-feedback" class="muted" style="margin-top: 10px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Registered Computational Components</h2>
+            <span class="muted">Cost, latency &amp; compute profiles</span>
+          </div>
+          <div id="components-list" class="components-list"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Indexed RAG Passages</h2>
+          <span class="badge" id="kb-count-badge">0 docs</span>
+        </div>
+        <div id="kb-list" class="kb-docs-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
+
